@@ -1,210 +1,1226 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SAMMI AI — Shop MVP</title>
-  <style>
-    :root {
-      --bg-main: #09090B;
-      --bg-card: #131318;
-      --border: #272732;
-      --accent: #7C3AED;
-      --accent-soft: #A78BFA;
-      --accent-btn: #A594F9;
-      --text-main: #FFFFFF;
-      --text-sec: #9CA3AF;
-      --success: #10B981;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; padding-bottom: 135px; }
-    .header { position: sticky; top: 0; z-index: 50; background: rgba(9,9,11,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; }
-    .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .mode-pills { display: flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
-    .mode-pill { padding: 5px 12px; font-size: 12px; font-weight: 600; border-radius: 7px; color: var(--text-sec); cursor: pointer; border: none; background: transparent; }
-    .mode-pill.active { background: var(--accent); color: #fff; }
-    .carousel-wrap { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 20px 10px; scrollbar-width: none; }
-    .carousel-wrap::-webkit-scrollbar { display: none; }
-    .product-card { flex: 0 0 86%; max-width: 380px; scroll-snap-align: center; background: linear-gradient(180deg, #171622 0%, #111116 100%); border: 1px solid var(--border); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; }
-    .product-card.selected { border-color: var(--accent-soft); box-shadow: 0 0 24px rgba(124,58,237,0.2); }
-    .tag-badge { align-self: flex-start; background: rgba(167,139,250,0.22); color: var(--accent-soft); font-size: 11px; font-weight: 700; letter-spacing: 0.6px; padding: 5px 10px; border-radius: 8px; text-transform: uppercase; margin-bottom: 12px; }
-    .sub-caption { font-size: 12px; color: var(--accent-soft); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .card-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
-    .card-desc { font-size: 14px; color: var(--text-sec); line-height: 1.45; margin-bottom: 16px; }
-    .price-row { font-size: 32px; font-weight: 800; margin-bottom: 18px; }
-    .features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; flex: 1; }
-    .features li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.35; }
-    .check-icon { color: var(--accent-soft); font-weight: 700; margin-top: 1px; }
-    .feat-sub { display: block; font-size: 12px; color: var(--text-sec); margin-top: 2px; }
-    .info-note { font-size: 12px; color: var(--text-sec); display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
-    .btn-add { width: 100%; background: var(--accent-btn); color: #09090B; border: none; border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .qty-control { width: 100%; background: #1B1A24; border: 1px solid var(--border); border-radius: 14px; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; }
-    .qty-btn { width: 38px; height: 38px; border-radius: 10px; border: none; background: transparent; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .qty-val { font-size: 17px; font-weight: 700; }
-    .limit-caption { text-align: center; font-size: 12px; color: var(--text-sec); margin-top: 6px; }
-    .floating-bar { position: fixed; bottom: 68px; left: 14px; right: 14px; max-width: 492px; margin: 0 auto; background: var(--accent-btn); color: #09090B; border-radius: 16px; padding: 14px 18px; display: none; align-items: center; justify-content: space-between; font-weight: 700; font-size: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.75); cursor: pointer; z-index: 60; }
-    .floating-left { display: flex; align-items: center; gap: 8px; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 58px; background: #0D0D12; border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 50; }
-    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--text-sec); cursor: pointer; background: none; border: none; }
-    .nav-item.active { color: var(--accent-soft); font-weight: 600; }
-    .container { max-width: 520px; margin: 0 auto; padding: 16px; }
-    .checkout-screen { display: none; position: fixed; inset: 0; background: var(--bg-main); z-index: 100; overflow-y: auto; padding-bottom: 40px; }
-    .checkout-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg-main); z-index: 10; }
-    .back-link { color: var(--accent-soft); font-size: 15px; font-weight: 600; background: none; border: none; cursor: pointer; }
-    .steps-header { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-size: 12px; padding: 12px 8px; border-bottom: 1px solid var(--border); color: var(--text-sec); }
-    .step-tab.active { color: #fff; font-weight: 700; }
-    .step-tab.done { color: var(--accent-soft); }
-    .sec-title { font-size: 28px; font-weight: 800; margin: 16px 0 4px; }
-    .sec-sub { font-size: 14px; color: var(--text-sec); margin-bottom: 18px; }
-    .box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-    .box-label { font-size: 11px; font-weight: 700; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; }
-    .input-wrap { background: #1B1B23; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
-    .input-wrap label { display: block; font-size: 12px; color: var(--text-sec); margin-bottom: 4px; }
-    .input-wrap input { width: 100%; background: transparent; border: none; color: #fff; font-size: 16px; font-weight: 600; outline: none; }
-    .hint-text { font-size: 12px; color: var(--text-sec); line-height: 1.4; }
-    .age-grid { display: grid; grid-template-columns: repeat(3, 1fr); background: #1B1B23; padding: 4px; border-radius: 12px; gap: 4px; margin: 8px 0; }
-    .age-btn { padding: 10px; border-radius: 9px; border: none; background: transparent; color: var(--text-sec); font-size: 14px; font-weight: 700; cursor: pointer; }
-    .age-btn.active { background: #2A2540; color: #fff; border: 1px solid rgba(167,139,250,0.4); }
-    .btn-next { width: 100%; background: var(--accent-btn); color: #09090B; border: none; border-radius: 14px; padding: 16px; font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; margin-top: 12px; }
-    .btn-next:disabled { background: #23232D; color: #6B7280; cursor: not-allowed; }
-    .kaspi-card { background: linear-gradient(135deg, #1E1B2E 0%, #14141B 100%); border: 1px solid var(--accent); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
-    .kaspi-pill { background: #F14635; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 8px; }
-    .order-row { display: flex; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMMI AI — Shop</title>
+
+<style>
+:root {
+  --bg:#09090B;
+  --card:#131318;
+  --border:#272732;
+  --accent:#7C3AED;
+  --soft:#A78BFA;
+  --btn:#A594F9;
+  --text:#FFFFFF;
+  --muted:#9CA3AF;
+  --green:#10B981;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding-bottom:130px;
+}
+
+button { cursor:pointer; }
+
+.header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(9,9,11,.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:14px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-weight:800;
+  font-size:17px;
+}
+
+.dot {
+  display:inline-block;
+  width:9px;
+  height:9px;
+  background:var(--accent);
+  border-radius:50%;
+  margin-right:7px;
+  box-shadow:0 0 10px var(--accent);
+}
+
+.pills {
+  display:flex;
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:3px;
+  border-radius:10px;
+}
+
+.pill {
+  padding:7px 12px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+}
+
+.pill.active {
+  background:var(--accent);
+  color:white;
+}
+
+.container {
+  max-width:520px;
+  margin:auto;
+  padding:16px;
+}
+
+.intro {
+  padding:16px 20px 0;
+}
+
+.intro small {
+  color:var(--soft);
+  font-weight:700;
+  font-size:11px;
+}
+
+.intro h1 {
+  font-size:23px;
+  margin-top:5px;
+}
+
+.carousel {
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  padding:18px 20px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+
+.carousel::-webkit-scrollbar { display:none; }
+
+.product {
+  flex:0 0 86%;
+  max-width:380px;
+  background:linear-gradient(180deg,#171622,#111116);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  scroll-snap-align:center;
+}
+
+.product.selected {
+  border-color:var(--soft);
+  box-shadow:0 0 22px #7c3aed30;
+}
+
+.badge {
+  align-self:flex-start;
+  background:#a78bfa30;
+  color:var(--soft);
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.subtitle {
+  font-size:11px;
+  color:var(--soft);
+  margin-bottom:5px;
+}
+
+.product h2 {
+  font-size:26px;
+  margin-bottom:8px;
+}
+
+.description {
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-bottom:16px;
+}
+
+.price {
+  font-size:32px;
+  font-weight:800;
+  margin-bottom:18px;
+}
+
+.features {
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  flex:1;
+  margin-bottom:20px;
+}
+
+.features li {
+  display:flex;
+  gap:9px;
+  font-size:14px;
+}
+
+.features span {
+  color:var(--soft);
+}
+
+.features small {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:3px;
+}
+
+.primary {
+  width:100%;
+  padding:15px;
+  background:var(--btn);
+  color:#09090B;
+  border:0;
+  border-radius:14px;
+  font-size:15px;
+  font-weight:800;
+}
+
+.qty {
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  background:#1B1A24;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:8px 14px;
+}
+
+.qty button {
+  background:transparent;
+  border:0;
+  color:white;
+  font-size:24px;
+  width:40px;
+  height:38px;
+}
+
+.limit {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.floating {
+  display:none;
+  position:fixed;
+  bottom:70px;
+  left:14px;
+  right:14px;
+  max-width:492px;
+  margin:auto;
+  padding:15px 18px;
+  background:var(--btn);
+  color:#09090B;
+  border-radius:15px;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:800;
+  z-index:60;
+  cursor:pointer;
+}
+
+.nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:58px;
+  background:#0D0D12;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:50;
+}
+
+.nav button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:11px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+}
+
+.nav button.active { color:var(--soft); }
+
+.screen {
+  display:none;
+}
+
+.checkout {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:var(--bg);
+  overflow-y:auto;
+  padding-bottom:35px;
+}
+
+.checkout-header {
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  z-index:5;
+}
+
+.back {
+  background:none;
+  border:0;
+  color:var(--soft);
+  font-size:15px;
+  font-weight:700;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:14px 5px;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.steps div.active { color:white;font-weight:800; }
+.steps div.done { color:var(--soft); }
+
+.title {
+  font-size:27px;
+  font-weight:800;
+  margin:18px 0 5px;
+}
+
+.sub {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+.box {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:14px;
+}
+
+.box-label {
+  font-size:11px;
+  color:var(--muted);
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.input {
+  background:#1B1B23;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:10px;
+}
+
+.input label {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:5px;
+}
+
+.input input {
+  width:100%;
+  background:transparent;
+  border:0;
+  outline:none;
+  color:white;
+  font-size:16px;
+}
+
+.age-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+  background:#1B1B23;
+  padding:4px;
+  border-radius:12px;
+  margin:10px 0;
+}
+
+.age {
+  padding:11px 3px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  border-radius:8px;
+  font-weight:700;
+}
+
+.age.active {
+  background:#30264A;
+  color:white;
+  border:1px solid var(--soft);
+}
+
+.hint {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+.next {
+  width:100%;
+  background:var(--btn);
+  color:#09090B;
+  border:0;
+  padding:16px;
+  border-radius:14px;
+  font-weight:800;
+  font-size:15px;
+  display:flex;
+  justify-content:space-between;
+  margin-top:14px;
+}
+
+.next:disabled {
+  background:#292936;
+  color:#777;
+}
+
+.row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #ffffff10;
+  font-size:13px;
+}
+
+.kaspi {
+  background:linear-gradient(135deg,#1E1B2E,#14141B);
+  border:1px solid var(--accent);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:15px;
+}
+
+.kaspi-label {
+  display:inline-block;
+  background:#F14635;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.history-empty {
+  color:var(--muted);
+  font-size:13px;
+  padding:15px;
+  background:var(--card);
+  border-radius:12px;
+}
+
+@media(max-width:380px) {
+  .product { flex-basis:90%; }
+  .product h2 { font-size:23px; }
+}
+</style>
 </head>
+
 <body>
-  <div class="header">
-    <div class="logo"><div class="logo-dot"></div><span>SAMMI AI</span></div>
-    <div class="mode-pills">
-      <button class="mode-pill active" id="pill-shop" onclick="switchSection('shop')">SHOP</button>
-      <button class="mode-pill" id="pill-orders" onclick="switchSection('orders')">Мои заказы</button>
+
+<header class="header">
+  <div class="logo"><span class="dot"></span>SAMMI AI</div>
+
+  <div class="pills">
+    <button class="pill active" id="pill-shop" onclick="switchTab('shop')">SHOP</button>
+    <button class="pill" id="pill-orders" onclick="switchTab('orders')">Мои заказы</button>
+  </div>
+</header>
+
+<main id="shop">
+
+  <div class="intro">
+    <small>МАРКЕТПЛЕЙС SAMMI AI</small>
+    <h1>Выберите изделие или пакет</h1>
+  </div>
+
+  <div class="carousel" id="catalog"></div>
+
+  <div class="limit">В одном заказе до 5 изделий</div>
+
+</main>
+
+<section class="screen container" id="orders">
+  <h2 style="margin-bottom:15px">Оформленные заказы</h2>
+  <div id="history"></div>
+</section>
+
+<div class="floating" id="floating" onclick="openCheckout()">
+  <span>🛍 <b id="count">0</b></span>
+  <span id="total">Оформить</span>
+</div>
+
+<nav class="nav">
+  <button class="active" id="nav-shop" onclick="switchTab('shop')">
+    🏠<span>Каталог</span>
+  </button>
+
+  <button onclick="openCheckout()">
+    🛒<span>Корзина</span>
+  </button>
+
+  <button id="nav-orders" onclick="switchTab('orders')">
+    🧾<span>Заказы</span>
+  </button>
+</nav>
+
+<div class="checkout" id="checkout">
+
+  <div class="checkout-header">
+    <button class="back" onclick="back()">‹ Назад</button>
+    <b>Оформление заказа</b>
+    <span></span>
+  </div>
+
+  <div class="steps">
+    <div id="st1" class="active">Корзина</div>
+    <div id="st2">Покупатель</div>
+    <div id="st3">Условия</div>
+    <div id="st4">Оплата</div>
+  </div>
+
+  <div class="container">
+
+    <!-- STEP 1 -->
+
+    <div id="step1">
+      <div class="title">Корзина</div>
+      <div class="sub">Проверьте выбранные изделия</div>
+
+      <div id="cart-items"></div>
+
+      <button class="next" onclick="closeCheckout()">
+        <span>Добавить другой товар</span>
+        <span>＋</span>
+      </button>
+
+      <p class="hint" style="margin-top:15px">
+        Заказ будет сохранён после подтверждения.
+      </p>
+
+      <button class="next" onclick="goStep(2)">
+        <span>Дальше: покупатель</span>
+        <span id="sum1"></span>
+      </button>
     </div>
-  </div>
-  <div id="view-shop">
-    <div style="padding: 14px 20px 0;">
-      <div style="font-size:12px; color:var(--accent-soft); font-weight:700; text-transform:uppercase;">Маркетплейс SAMMI AI</div>
-      <h1 style="font-size:22px; font-weight:800; margin-top:2px;">Выберите изделие или пакет</h1>
-    </div>
-    <div class="carousel-wrap" id="catalog-list"></div>
-    <div class="limit-caption">В одном заказе до 5 изделий</div>
-  </div>
-  <div class="container" id="view-orders" style="display:none;">
-    <h2 style="font-size:22px; font-weight:800; margin-bottom:12px;">Оформленные заказы</h2>
-    <div id="orders-history-list"></div>
-  </div>
-  <div class="floating-bar" id="floating-checkout" onclick="openCheckout()">
-    <div class="floating-left"><span>🛍</span><span id="float-count">1</span></div>
-    <span id="float-total">Оформить • 25 000 ₸</span>
-  </div>
-  <div class="bottom-nav">
-    <button class="nav-item active" id="nav-shop" onclick="switchSection('shop')">🏠<span>Каталог</span></button>
-    <button class="nav-item" onclick="openCheckout()">🛒<span>Корзина</span></button>
-    <button class="nav-item" id="nav-orders" onclick="switchSection('orders')">🧾<span>Заказы</span></button>
-  </div>
-  <div class="checkout-screen" id="checkout-screen">
-    <div class="checkout-top">
-      <button class="back-link" onclick="handleCheckoutBack()">‹ Назад</button>
-      <span style="font-weight:700; font-size:16px;">Оформление</span>
-      <span style="width:50px;"></span>
-    </div>
-    <div class="steps-header">
-      <div class="step-tab active" id="st-1">Корзина</div>
-      <div class="step-tab" id="st-2">Покупатель</div>
-      <div class="step-tab" id="st-3">Условия</div>
-      <div class="step-tab" id="st-4">Оплата</div>
-    </div>
-    <div class="container">
-      <div id="step-1-body">
-        <div class="sec-title">Корзина</div>
-        <div class="sec-sub">Проверьте выбранные позиции перед оформлением</div>
-        <div id="cart-items-box"></div>
-        <div class="box" style="display:flex; align-items:center; gap:12px; cursor:pointer;" onclick="closeCheckout()">
-          <div style="width:36px; height:36px; border-radius:10px; background:#23232D; display:flex; align-items:center; justify-content:center; font-size:20px;">+</div>
-          <div><div style="font-weight:700; font-size:14px;">Добавить другой товар</div><div style="font-size:12px; color:var(--text-sec);">Вернуться в каталог SAMMI AI Shop</div></div>
+
+    <!-- STEP 2 -->
+
+    <div id="step2" style="display:none">
+
+      <div class="title">Данные покупателя</div>
+      <div class="sub">Информация для оформления заказа</div>
+
+      <div class="box">
+        <div class="box-label">КОНТАКТ ДЛЯ СЧЁТА</div>
+
+        <div class="input">
+          <label>Телефон Kaspi</label>
+          <input id="phone" type="tel"
+          placeholder="+7 7XX XXX XX XX"
+          value="+7 ">
         </div>
-        <div class="hint-text" style="margin:10px 0;">После оформления заказ резервируется за вами на 15 мин.</div>
-        <button class="btn-next" onclick="goStep(2)"><span>Дальше: покупатель</span><span id="step1-sum">25 000 ₸</span></button>
       </div>
-      <div id="step-2-body" style="display:none;">
-        <div class="sec-title">Данные заказа</div>
-        <div class="sec-sub">Заказ именной — данные сверяются при получении</div>
-        <div class="box">
-          <div class="box-label">Контакт для счёта</div>
-          <div class="input-wrap"><label>Телефон Kaspi</label><input type="tel" id="kaspi-phone" value="+7 " placeholder="+7 7XX XXX XX XX" oninput="validateStep2()" /></div>
-          <div class="hint-text">На этот номер придёт счёт в Kaspi.kz</div>
+
+      <div class="box">
+
+        <div class="box-label">ДАННЫЕ ПОКУПАТЕЛЯ</div>
+
+        <div class="input">
+          <label>Имя и фамилия</label>
+          <input id="name" type="text"
+          placeholder="Введите имя и фамилию">
         </div>
-        <div class="box" style="border-top: 2px solid var(--accent-soft);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <div style="display:flex; align-items:center; gap:8px;"><span class="tag-badge" style="margin:0;" id="order-badge-name">SAMMI SHOP</span><span style="font-size:12px; color:var(--text-sec);">Заказ 1 из 1</span></div>
-            <span style="font-size:12px; color:var(--accent-soft); font-weight:600;">Это я</span>
-          </div>
-          <div class="input-wrap"><label>Имя и фамилия</label><input type="text" id="buyer-name" placeholder="Введите имя и фамилию" oninput="validateStep2()" /></div>
-          <div style="margin-top:12px;">
-            <label style="font-size:12px; color:var(--text-sec);">Возраст</label>
-            <div class="age-grid">
-              <button type="button" class="age-btn" id="age-12-13" onclick="selectAge('12-13')">12–13</button>
-              <button type="button" class="age-btn" id="age-14-17" onclick="selectAge('14-17')">14–17</button>
-              <button type="button" class="age-btn active" id="age-18+" onclick="selectAge('18+')">18+</button>
-            </div>
-            <div class="hint-text">С 12 лет. Дату рождения не собираем.</div>
-          </div>
-          <div id="parent-block" style="display:none; margin-top:14px;">
-            <div class="input-wrap" style="border-color: rgba(167,139,250,0.5);"><label>Контакт родителя</label><input type="text" id="parent-contact" placeholder="+7 7__ ___ __ __ или @username" oninput="validateStep2()" /></div>
-            <div class="hint-text" id="parent-hint">Для пользователей 14–17 лет требуется номер или Telegram родителя.</div>
-          </div>
-          <div class="input-wrap" style="margin-top:14px;"><label>Размер / Комментарий к пошиву</label><input type="text" id="buyer-note" placeholder="Необязательно (например: размер M, рост 175)" /></div>
+
+        <label class="hint">Возрастная категория</label>
+
+        <div class="age-grid">
+          <button class="age" onclick="selectAge('12-13',this)">12–13</button>
+          <button class="age" onclick="selectAge('14-17',this)">14–17</button>
+          <button class="age active" onclick="selectAge('18+',this)">18+</button>
         </div>
-        <button class="btn-next" id="btn-to-step3" disabled onclick="goStep(3)"><span>Дальше: условия</span><span>›</span></button>
+
+        <p class="hint">Возрастная категория нужна для определения порядка оформления. Дату рождения не собираем.</p>
+
+        <div id="parent-block" style="display:none;margin-top:15px">
+
+          <div class="input">
+            <label>Контакт родителя / законного представителя</label>
+            <input id="parent" type="text"
+            placeholder="Телефон или Telegram">
+          </div>
+
+        </div>
+
+        <div class="input" style="margin-top:15px">
+          <label>Размер / комментарий к пошиву</label>
+          <input id="note" type="text"
+          placeholder="Необязательно">
+        </div>
+
       </div>
-      <div id="step-3-body" style="display:none;">
-        <div class="sec-title">Условия заказа</div>
-        <div class="sec-sub">Подтвердите правила оформления на платформе SAMMI AI</div>
-        <div class="box">
-          <div style="display:flex; flex-direction:column; gap:12px; font-size:14px; line-height:1.45;">
-            <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;"><input type="checkbox" id="chk-terms" onchange="validateStep3()" style="margin-top:4px; accent-color:var(--accent);" /><span>Я подтверждаю корректность номера <b>Kaspi.kz</b> и данных покупателя.</span></label>
-            <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;" id="parent-consent-row"><input type="checkbox" id="chk-parent" onchange="validateStep3()" style="margin-top:4px; accent-color:var(--accent);" /><span>Подтверждаю согласие родителей / законных представителей на оформление заказа.</span></label>
-          </div>
-        </div>
-        <button class="btn-next" id="btn-to-step4" disabled onclick="goStep(4)"><span>Перейти к оплате Kaspi</span><span id="step3-sum">25 000 ₸</span></button>
-      </div>
-      <div id="step-4-body" style="display:none;">
-        <div class="sec-title">Счёт Kaspi.kz</div>
-        <div class="sec-sub">Заказ сформирован и готов к оплате</div>
-        <div class="kaspi-card">
-          <span class="kaspi-pill">KASPI.KZ • ВЫСТАВЛЕНИЕ СЧЁТА</span>
-          <div style="font-size:28px; font-weight:800; margin:6px 0;" id="final-sum">25 000 ₸</div>
-          <div style="font-size:13px; color:var(--text-sec); margin-bottom:14px;">Номер заказа: <b style="color:#fff;" id="order-id">#SAMMI-1024</b></div>
-          <div class="order-row"><span style="color:var(--text-sec);">Получатель счёта:</span><b id="sum-phone">+7</b></div>
-          <div class="order-row"><span style="color:var(--text-sec);">Покупатель:</span><b id="sum-buyer">—</b></div>
-          <div class="order-row"><span style="color:var(--text-sec);">Возрастная группа:</span><b id="sum-age">18+</b></div>
-          <div class="order-row" id="sum-parent-row" style="display:none;"><span style="color:var(--text-sec);">Контакт родителя:</span><b id="sum-parent">—</b></div>
-        </div>
-        <div class="box" style="border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.06);">
-          <div style="font-size:12px; font-weight:700; color:#FBBF24; margin-bottom:4px;">АРХИТЕКТУРА ПЛАТЕЖЕЙ:</div>
-          <div style="font-size:12px; color:var(--text-sec); line-height:1.45;">Интерфейс корзины, возрастная верификация и генерация квитанции работают полностью. Прямой банковский шлюз Kaspi Pay API подключается после регистрации ИП/ТОО.</div>
-        </div>
-        <button class="btn-next" onclick="finishOrder()"><span>Подтвердить и сохранить заказ</span><span>✓</span></button>
-      </div>
+
+      <button class="next" onclick="validateBuyer()">
+        <span>Дальше: условия</span>
+        <span>›</span>
+      </button>
+
     </div>
+
+    <!-- STEP 3 -->
+
+    <div id="step3" style="display:none">
+
+      <div class="title">Условия заказа</div>
+      <div class="sub">Проверьте информацию перед подтверждением</div>
+
+      <div class="box">
+
+        <label style="display:flex;gap:10px;font-size:14px;margin-bottom:15px">
+          <input type="checkbox" id="terms">
+          <span>Подтверждаю корректность введённых данных.</span>
+        </label>
+
+        <label id="parent-consent-row"
+        style="display:none;gap:10px;font-size:14px">
+          <input type="checkbox" id="consent">
+          <span>Подтверждаю согласие родителя / законного представителя на оформление заказа.</span>
+        </label>
+
+      </div>
+
+      <button class="next" onclick="validateTerms()">
+        <span>Перейти к оплате</span>
+        <span id="sum3"></span>
+      </button>
+
+    </div>
+
+    <!-- STEP 4 -->
+
+    <div id="step4" style="display:none">
+
+      <div class="title">Подтверждение заказа</div>
+      <div class="sub">Проверьте итоговую информацию</div>
+
+      <div class="kaspi">
+
+        <span class="kaspi-label">KASPI.KZ • ИНФОРМАЦИЯ О ЗАКАЗЕ</span>
+
+        <div style="font-size:29px;font-weight:800;margin:12px 0"
+        id="final-sum"></div>
+
+        <div class="row">
+          <span>Номер заказа</span>
+          <b id="order-id"></b>
+        </div>
+
+        <div class="row">
+          <span>Телефон</span>
+          <b id="final-phone"></b>
+        </div>
+
+        <div class="row">
+          <span>Покупатель</span>
+          <b id="final-name"></b>
+        </div>
+
+        <div class="row">
+          <span>Возрастная категория</span>
+          <b id="final-age"></b>
+        </div>
+
+      </div>
+
+      <div class="box">
+        <p style="color:#FBBF24;font-size:12px;font-weight:800;margin-bottom:7px">
+          ВАЖНО О ПЛАТЕЖАХ
+        </p>
+
+        <p class="hint">
+          Сейчас доступно сохранение заказа.
+          Настоящий банковский платёж через Kaspi Pay API
+          не подключён. Для оплаты потребуется отдельная
+          интеграция с платёжной системой.
+        </p>
+      </div>
+
+      <button class="next" onclick="finishOrder()">
+        <span>Подтвердить и сохранить заказ</span>
+        <span>✓</span>
+      </button>
+
+    </div>
+
   </div>
-  <script>
-    const PRODUCTS = new Array(
-      { id: 'growth-jacket', badge: 'ВЫБОР КОМАНД', sub: 'ИНДИВИДУАЛЬНЫЙ ПОШИВ • AI 3D', title: 'CUSTOM JACKET', desc: 'Базовый пиджак по вашим меркам из цифрового двойника SAMMI AI.', price: 25000, f1: 'Точная посадка по 3D-параметрам', s1: 'Рост, вес и обхват талии без примерок', f2: 'Выбор ткани и фурнитуры', s2: 'Премиум костюмная шерсть или плотный хлопок', f3: 'Техзадание для ателье в комплекте', s3: 'Автоматическая генерация лекал и спецификации', f4: 'Гарантия корректировки', s4: 'Бесплатная подгонка при получении', note: 'Срок пошива: 5–7 рабочих дней' },
-      { id: 'pro-capsule', badge: 'КАПСУЛА', sub: 'ДЛЯ СОЗДАТЕЛЕЙ БРЕНДОВ', title: 'DESIGNER DROP', desc: 'Полный комплект одежды, спроектированный в SAMMI AI Studio.', price: 50000, f1: '3 изделия в едином стиле', s1: 'Верх, низ и акцентный элемент гардероба', f2: 'Приоритетный отшив в ателье', s2: 'Личный контроль технолога на каждом этапе', f3: 'Цифровой паспорт изделия', s3: 'Закрепление авторского дизайна за вами', f4: 'Ускоренная доставка', s4: 'Курьером до двери по всему Казахстану', note: 'Доставка по всему Казахстану' }
-    );
-    let cart = JSON.parse(localStorage.getItem('sammi_shop_cart') || '{}');
-    let savedOrders = JSON.parse(localStorage.getItem('sammi_shop_orders') || '[]');
-    let currentStep = 1;
-    let selectedAge = '18+';
-    function formatPrice(num) { return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
-    function saveCart() { localStorage.setItem('sammi_shop_cart', JSON.stringify(cart)); renderCatalog(); updateFloatingBar(); }
-    function getCartTotals() { let count = 0, sum = 0; for (const id in cart) { const qty = cart[id]; const prod = PRODUCTS.find(p => p.id === id); if (prod) { count += qty; sum += prod.price * qty; } } return { count, sum }; }
-    function addToCart(id) { if (getCartTotals().count >= 5) return alert('В одном заказе можно выбрать до 5 изделий.'); cart[id] = (cart[id] || 0) + 1; saveCart(); }
-    function changeQty(id, delta) { if (delta > 0 && getCartTotals().count >= 5) return alert('В одном заказе можно выбрать до 5 изделий.'); cart[id] = (cart[id] || 0) + delta; if (cart[id] <= 0) delete cart[id]; saveCart(); if (document.getElementById('checkout-screen').style.display === 'block') renderCartStep(); }
-    function renderCatalog() {
-      const box = document.getElementById('catalog-list'); box.innerHTML = '';
-      PRODUCTS.forEach(p => {
-        const qty = cart[p.id] || 0;
-        const card = document.createElement('div');
-        card.className = 'product-card' + (qty > 0 ? ' selected' : '');
+</div>
+
+<script>
+
+const PRODUCTS = [
+{
+ id:'jacket',
+ badge:'ВЫБОР КОМАНД',
+ subtitle:'ИНДИВИДУАЛЬНЫЙ ПОШИВ • AI 3D',
+ title:'CUSTOM JACKET',
+ description:'Базовый пиджак по вашим меркам из цифрового двойника SAMMI AI.',
+ price:25000,
+ features:[
+  ['Точная посадка по 3D-параметрам','Рост и индивидуальные мерки'],
+  ['Выбор ткани и фурнитуры','Шерсть или плотный хлопок'],
+  ['Техническое задание','Спецификация для ателье'],
+  ['Корректировка','Условия уточняются перед заказом']
+ ],
+ note:'Срок пошива уточняется'
+},
+{
+ id:'drop',
+ badge:'КАПСУЛА',
+ subtitle:'ДЛЯ СОЗДАТЕЛЕЙ БРЕНДОВ',
+ title:'DESIGNER DROP',
+ description:'Комплект одежды, спроектированный в SAMMI AI Studio.',
+ price:50000,
+ features:[
+  ['3 изделия в едином стиле','Верх, низ и акцентный элемент'],
+  ['Приоритетный отшив','Контроль технолога'],
+  ['Цифровой паспорт','Информация о дизайне'],
+  ['Доставка','Условия уточняются']
+ ],
+ note:'Сроки доставки уточняются'
+}
+];
+
+function readStorage(key,fallback) {
+ try {
+  const data=JSON.parse(localStorage.getItem(key));
+  return data===null?fallback:data;
+ } catch {
+  return fallback;
+ }
+}
+
+let cart=readStorage('sammi_shop_cart',{});
+let orders=readStorage('sammi_shop_orders',[]);
+let age='18+';
+let currentStep=1;
+let currentOrderId='';
+
+function money(n) {
+ return Number(n).toLocaleString('ru-RU')+' ₸';
+}
+
+function totals() {
+ let count=0,sum=0;
+
+ PRODUCTS.forEach(p=>{
+  const q=Number(cart[p.id])||0;
+  count+=q;
+  sum+=q*p.price;
+ });
+
+ return {count,sum};
+}
+
+function saveCart() {
+ localStorage.setItem('sammi_shop_cart',JSON.stringify(cart));
+ renderCatalog();
+ updateFloating();
+}
+
+function renderCatalog() {
+
+ const box=document.getElementById('catalog');
+ box.innerHTML='';
+
+ PRODUCTS.forEach(p=>{
+
+  const qty=Number(cart[p.id])||0;
+
+  const card=document.createElement('div');
+  card.className='product'+(qty?' selected':'');
+
+  const badge=document.createElement('div');
+  badge.className='badge';
+  badge.textContent=p.badge;
+
+  const subtitle=document.createElement('div');
+  subtitle.className='subtitle';
+  subtitle.textContent=p.subtitle;
+
+  const title=document.createElement('h2');
+  title.textContent=p.title;
+
+  const description=document.createElement('div');
+  description.className='description';
+  description.textContent=p.description;
+
+  const price=document.createElement('div');
+  price.className='price';
+  price.textContent=money(p.price);
+
+  const features=document.createElement('ul');
+  features.className='features';
+
+  p.features.forEach(f=>{
+   const li=document.createElement('li');
+   const icon=document.createElement('span');
+   icon.textContent='✓';
+
+   const text=document.createElement('div');
+   const strong=document.createElement('b');
+   strong.textContent=f[0];
+
+   const small=document.createElement('small');
+   small.textContent=f[1];
+
+   text.append(strong,small);
+   li.append(icon,text);
+   features.append(li);
+  });
+
+  const btn=document.createElement('button');
+  btn.className='primary';
+  btn.textContent='В корзину • '+money(p.price);
+  btn.style.display=qty?'none':'block';
+  btn.onclick=()=>changeQty(p.id,1);
+
+  const controls=document.createElement('div');
+  controls.className='qty';
+  controls.style.display=qty?'flex':'none';
+
+  const minus=document.createElement('button');
+  minus.textContent='−';
+  minus.onclick=()=>changeQty(p.id,-1);
+
+  const value=document.createElement('b');
+  value.textContent=qty;
+
+  const plus=document.createElement('button');
+  plus.textContent='+';
+  plus.onclick=()=>changeQty(p.id,1);
+
+  controls.append(minus,value,plus);
+
+  card.append(badge,subtitle,title,description,price,features,btn,controls);
+
+  box.append(card);
+
+ });
+
+}
+
+function changeQty(id,delta) {
+
+ const total=totals();
+
+ if(delta>0&&total.count>=5) {
+  alert('Максимум 5 изделий в одном заказе.');
+  return;
+ }
+
+ cart[id]=(Number(cart[id])||0)+delta;
+
+ if(cart[id]<=0) delete cart[id];
+
+ saveCart();
+
+ if(currentStep===1&&document.getElementById('checkout').style.display==='block') {
+  renderCart();
+ }
+
+}
+
+function updateFloating() {
+
+ const t=totals();
+
+ document.getElementById('floating').style.display=
+  t.count?'flex':'none';
+
+ document.getElementById('count').textContent=t.count;
+
+ document.getElementById('total').textContent=
+  'Оформить • '+money(t.sum);
+
+}
+
+function renderCart() {
+
+ const box=document.getElementById('cart-items');
+ box.innerHTML='';
+
+ PRODUCTS.forEach(p=>{
+
+  const qty=Number(cart[p.id])||0;
+  if(!qty)return;
+
+  const item=document.createElement('div');
+  item.className='box';
+
+  const title=document.createElement('b');
+  title.textContent=p.title;
+
+  const line=document.createElement('div');
+  line.className='row';
+
+  const left=document.createElement('span');
+  left.textContent=qty+' × '+money(p.price);
+
+  const right=document.createElement('b');
+  right.textContent=money(qty*p.price);
+
+  line.append(left,right);
+  item.append(title,line);
+
+  box.append(item);
+
+ });
+
+ const t=totals();
+
+ const sum=money(t.sum);
+
+ document.getElementById('sum1').textContent=sum;
+ document.getElementById('sum3').textContent=sum;
+
+}
+
+function openCheckout() {
+
+ if(!totals().count) {
+  alert('Сначала выберите изделие.');
+  return;
+ }
+
+ document.getElementById('checkout').style.display='block';
+
+ goStep(1);
+}
+
+function closeCheckout() {
+ document.getElementById('checkout').style.display='none';
+}
+
+function goStep(n) {
+
+ if(n<1||n>4)return;
+
+ if(n>1&&!totals().count) {
+  alert('Корзина пуста.');
+  goStep(1);
+  return;
+ }
+
+ currentStep=n;
+
+ for(let i=1;i<=4;i++) {
+
+  document.getElementById('step'+i).style.display=
+   i===n?'block':'none';
+
+  const tab=document.getElementById('st'+i);
+
+  tab.classList.toggle('active',i===n);
+  tab.classList.toggle('done',i<n);
+
+ }
+
+ if(n===1)renderCart();
+
+ if(n===4)prepareFinal();
+
+ document.querySelector('.checkout').scrollTop=0;
+
+}
+
+function back() {
+
+ if(currentStep>1) {
+  goStep(currentStep-1);
+ } else {
+  closeCheckout();
+ }
+
+}
+
+function selectAge(value,button) {
+
+ age=value;
+
+ document.querySelectorAll('.age').forEach(b=>{
+  b.classList.remove('active');
+ });
+
+ button.classList.add('active');
+
+ const minor=value!=='18+';
+
+ document.getElementById('parent-block').style.display=
+  minor?'block':'none';
+
+ document.getElementById('parent-consent-row').style.display=
+  minor?'flex':'none';
+
+ if(!minor) {
+  document.getElementById('parent').value='';
+  document.getElementById('consent').checked=false;
+ }
+
+}
+
+function validateBuyer() {
+
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.replace(/\D/g,'');
+
+ if(name.length<2) {
+  alert('Введите имя и фамилию.');
+  return;
+ }
+
+ if(phone.length!==11||!phone.startsWith('7')) {
+  alert('Введите корректный номер Казахстана: +7XXXXXXXXXX.');
+  return;
+ }
+
+ if(age!=='18+') {
+
+  const parent=document.getElementById('parent').value.trim();
+
+  if(parent.length<5) {
+   alert('Укажите контакт родителя.');
+   return;
+  }
+
+ }
+
+ goStep(3);
+
+}
+
+function validateTerms() {
+
+ if(!document.getElementById('terms').checked) {
+  alert('Подтвердите корректность данных.');
+  return;
+ }
+
+ if(age!=='18+'&&!document.getElementById('consent').checked) {
+  alert('Необходимо подтверждение согласия родителя.');
+  return;
+ }
+
+ goStep(4);
+
+}
+
+function prepareFinal() {
+
+ const t=totals();
+
+ currentOrderId='SAMMI-'+Date.now();
+
+ document.getElementById('final-sum').textContent=money(t.sum);
+ document.getElementById('order-id').textContent=currentOrderId;
+ document.getElementById('final-phone').textContent=
+  document.getElementById('phone').value.trim();
+
+ document.getElementById('final-name').textContent=
+  document.getElementById('name').value.trim();
+
+ document.getElementById('final-age').textContent=age;
+
+}
+
+function finishOrder() {
+
+ const t=totals();
+
+ if(!t.count) {
+  alert('Корзина пуста.');
+  return;
+ }
+
+ const order={
+
+  id:currentOrderId,
+  date:new Date().toLocaleString('ru-RU'),
+  items:PRODUCTS
+   .filter(p=>cart[p.id])
+   .map(p=>({
+    title:p.title,
+    quantity:cart[p.id],
+    price:p.price
+   })),
+
+  total:t.sum,
+
+  buyer:{
+   name:document.getElementById('name').value.trim(),
+   phone:document.getElementById('phone').value.trim(),
+   age:age
+  },
+
+  status:'Ожидает оплаты'
+
+ };
+
+ orders.unshift(order);
+
+ try {
+
+  localStorage.setItem('sammi_shop_orders',JSON.stringify(orders));
+
+  cart={};
+  localStorage.setItem('sammi_shop_cart','{}');
+
+ } catch {
+
+  orders.shift();
+  alert('Не удалось сохранить заказ. Проверьте память браузера.');
+  return;
+
+ }
+
+ saveCart();
+
+ closeCheckout();
+
+ renderHistory();
+
+ switchTab('orders');
+
+ alert('Заказ сохранён. Это ещё не означает, что оплата произведена.');
+
+}
+
+function renderHistory() {
+
+ const box=document.getElementById('history');
+ box.innerHTML='';
+
+ if(!orders.length) {
+
+  const empty=document.createElement('div');
+  empty.className='history-empty';
+  empty.textContent='Пока нет оформленных заказов.';
+
+  box.append(empty);
+  return;
+
+ }
+
+ orders.forEach(order=>{
+
+  const card=document.createElement('div');
+  card.className='box';
+
+  const title=document.createElement('b');
+  title.textContent='#'+order.id;
+
+  const date=document.createElement('div');
+  date.className='hint';
+  date.textContent=order.date;
+
+  const buyer=document.createElement('div');
+  buyer.className='row';
+
+  const name=document.createElement('span');
+  name.textContent=order.buyer.name;
+
+  const price=document.createElement('b');
+  price.textContent=money(order.total);
+
+  buyer.append(name,price);
+
+  const status=document.createElement('div');
+  status.style.color='#FBBF24';
+  status.style.fontSize='12px';
+  status.style.marginTop='10px';
+  status.textContent=order.status;
+
+  card.append(title,date,buyer,status);
+
+  box.append(card);
+
+ });
+
+}
+
+function switchTab(tab) {
+
+ const shop=tab==='shop';
+
+ document.getElementById('shop').style.display=
+  shop?'block':'none';
+
+ document.getElementById('orders').style.display=
+  shop?'none':'block';
+
+ document.getElementById('pill-shop').classList.toggle('active',shop);
+ document.getElementById('pill-orders').classList.toggle('active',!shop);
+
+ document.getElementById('nav-shop').classList.toggle('active',shop);
+ document.getElementById('nav-orders').classList.toggle('active',!shop);
+
+ if(!shop)renderHistory();
+
+}
+
+renderCatalog();
+updateFloating();
+renderHistory();
+
+</script>
+
+</body>
+</html>
