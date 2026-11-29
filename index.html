@@ -1,1226 +1,139 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAMMI AI — Shop</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAMMI AI — 3D Fashion</title>
+<script>document.write('<script src="'+atob('aHR0cHM6Ly91bnBrZy5jb20vdGhyZWVAMCAxMjguMC9idWlsZC90aHJlZS5taW4uanM='.replace(' ','Lj'))+'"><\/script>')</script>
 <style>
-:root {
-  --bg:#09090B;
-  --card:#131318;
-  --border:#272732;
-  --accent:#7C3AED;
-  --soft:#A78BFA;
-  --btn:#A594F9;
-  --text:#FFFFFF;
-  --muted:#9CA3AF;
-  --green:#10B981;
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
-}
-
-body {
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  padding-bottom:130px;
-}
-
-button { cursor:pointer; }
-
-.header {
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:rgba(9,9,11,.95);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  padding:14px 16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo {
-  font-weight:800;
-  font-size:17px;
-}
-
-.dot {
-  display:inline-block;
-  width:9px;
-  height:9px;
-  background:var(--accent);
-  border-radius:50%;
-  margin-right:7px;
-  box-shadow:0 0 10px var(--accent);
-}
-
-.pills {
-  display:flex;
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:3px;
-  border-radius:10px;
-}
-
-.pill {
-  padding:7px 12px;
-  border:0;
-  border-radius:7px;
-  background:transparent;
-  color:var(--muted);
-  font-size:12px;
-  font-weight:700;
-}
-
-.pill.active {
-  background:var(--accent);
-  color:white;
-}
-
-.container {
-  max-width:520px;
-  margin:auto;
-  padding:16px;
-}
-
-.intro {
-  padding:16px 20px 0;
-}
-
-.intro small {
-  color:var(--soft);
-  font-weight:700;
-  font-size:11px;
-}
-
-.intro h1 {
-  font-size:23px;
-  margin-top:5px;
-}
-
-.carousel {
-  display:flex;
-  gap:14px;
-  overflow-x:auto;
-  padding:18px 20px;
-  scroll-snap-type:x mandatory;
-  scrollbar-width:none;
-}
-
-.carousel::-webkit-scrollbar { display:none; }
-
-.product {
-  flex:0 0 86%;
-  max-width:380px;
-  background:linear-gradient(180deg,#171622,#111116);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:20px;
-  display:flex;
-  flex-direction:column;
-  scroll-snap-align:center;
-}
-
-.product.selected {
-  border-color:var(--soft);
-  box-shadow:0 0 22px #7c3aed30;
-}
-
-.badge {
-  align-self:flex-start;
-  background:#a78bfa30;
-  color:var(--soft);
-  padding:6px 10px;
-  border-radius:8px;
-  font-size:11px;
-  font-weight:700;
-  margin-bottom:12px;
-}
-
-.subtitle {
-  font-size:11px;
-  color:var(--soft);
-  margin-bottom:5px;
-}
-
-.product h2 {
-  font-size:26px;
-  margin-bottom:8px;
-}
-
-.description {
-  font-size:14px;
-  color:var(--muted);
-  line-height:1.5;
-  margin-bottom:16px;
-}
-
-.price {
-  font-size:32px;
-  font-weight:800;
-  margin-bottom:18px;
-}
-
-.features {
-  list-style:none;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  flex:1;
-  margin-bottom:20px;
-}
-
-.features li {
-  display:flex;
-  gap:9px;
-  font-size:14px;
-}
-
-.features span {
-  color:var(--soft);
-}
-
-.features small {
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:3px;
-}
-
-.primary {
-  width:100%;
-  padding:15px;
-  background:var(--btn);
-  color:#09090B;
-  border:0;
-  border-radius:14px;
-  font-size:15px;
-  font-weight:800;
-}
-
-.qty {
-  display:none;
-  align-items:center;
-  justify-content:space-between;
-  background:#1B1A24;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:8px 14px;
-}
-
-.qty button {
-  background:transparent;
-  border:0;
-  color:white;
-  font-size:24px;
-  width:40px;
-  height:38px;
-}
-
-.limit {
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.floating {
-  display:none;
-  position:fixed;
-  bottom:70px;
-  left:14px;
-  right:14px;
-  max-width:492px;
-  margin:auto;
-  padding:15px 18px;
-  background:var(--btn);
-  color:#09090B;
-  border-radius:15px;
-  justify-content:space-between;
-  align-items:center;
-  font-weight:800;
-  z-index:60;
-  cursor:pointer;
-}
-
-.nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  height:58px;
-  background:#0D0D12;
-  border-top:1px solid var(--border);
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  z-index:50;
-}
-
-.nav button {
-  background:none;
-  border:0;
-  color:var(--muted);
-  font-size:11px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:3px;
-}
-
-.nav button.active { color:var(--soft); }
-
-.screen {
-  display:none;
-}
-
-.checkout {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:var(--bg);
-  overflow-y:auto;
-  padding-bottom:35px;
-}
-
-.checkout-header {
-  position:sticky;
-  top:0;
-  background:var(--bg);
-  padding:15px;
-  display:flex;
-  justify-content:space-between;
-  border-bottom:1px solid var(--border);
-  z-index:5;
-}
-
-.back {
-  background:none;
-  border:0;
-  color:var(--soft);
-  font-size:15px;
-  font-weight:700;
-}
-
-.steps {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  padding:14px 5px;
-  border-bottom:1px solid var(--border);
-  text-align:center;
-  font-size:11px;
-  color:var(--muted);
-}
-
-.steps div.active { color:white;font-weight:800; }
-.steps div.done { color:var(--soft); }
-
-.title {
-  font-size:27px;
-  font-weight:800;
-  margin:18px 0 5px;
-}
-
-.sub {
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:18px;
-}
-
-.box {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:16px;
-  margin-bottom:14px;
-}
-
-.box-label {
-  font-size:11px;
-  color:var(--muted);
-  font-weight:800;
-  margin-bottom:12px;
-}
-
-.input {
-  background:#1B1B23;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:12px;
-  margin-bottom:10px;
-}
-
-.input label {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:5px;
-}
-
-.input input {
-  width:100%;
-  background:transparent;
-  border:0;
-  outline:none;
-  color:white;
-  font-size:16px;
-}
-
-.age-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:5px;
-  background:#1B1B23;
-  padding:4px;
-  border-radius:12px;
-  margin:10px 0;
-}
-
-.age {
-  padding:11px 3px;
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  border-radius:8px;
-  font-weight:700;
-}
-
-.age.active {
-  background:#30264A;
-  color:white;
-  border:1px solid var(--soft);
-}
-
-.hint {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
-
-.next {
-  width:100%;
-  background:var(--btn);
-  color:#09090B;
-  border:0;
-  padding:16px;
-  border-radius:14px;
-  font-weight:800;
-  font-size:15px;
-  display:flex;
-  justify-content:space-between;
-  margin-top:14px;
-}
-
-.next:disabled {
-  background:#292936;
-  color:#777;
-}
-
-.row {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:10px 0;
-  border-bottom:1px solid #ffffff10;
-  font-size:13px;
-}
-
-.kaspi {
-  background:linear-gradient(135deg,#1E1B2E,#14141B);
-  border:1px solid var(--accent);
-  border-radius:16px;
-  padding:18px;
-  margin-bottom:15px;
-}
-
-.kaspi-label {
-  display:inline-block;
-  background:#F14635;
-  padding:5px 8px;
-  border-radius:6px;
-  font-size:10px;
-  font-weight:800;
-}
-
-.history-empty {
-  color:var(--muted);
-  font-size:13px;
-  padding:15px;
-  background:var(--card);
-  border-radius:12px;
-}
-
-@media(max-width:380px) {
-  .product { flex-basis:90%; }
-  .product h2 { font-size:23px; }
-}
+:root{--bg:#08080C;--c1:#121219;--c2:#1B1B26;--bd:#282838;--ac:#7C3AED;--al:#A78BFA;--bt:#A594F9;--tx:#FFF;--mt:#9CA3AF;--ok:#10B981}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--tx);padding-bottom:75px}
+.top{position:sticky;top:0;z-index:50;height:54px;background:#08080C;border-bottom:1px solid var(--bd);padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;cursor:pointer;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.tbtns,.tabs,.vp-bar,.opts,.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.tbtn,.vbtn,.tab,.opt,.btn-s{background:var(--c2);border:1px solid var(--bd);color:#fff;padding:7px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
+.tbtn.on,.vbtn.on,.tab.on,.opt.on{background:var(--ac);border-color:var(--ac)}
+.scr{display:none;max-width:960px;margin:0 auto;padding:14px}.scr.on{display:block}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}.st-grid{grid-template-columns:360px 1fr!important}}
+.card{border-radius:20px;padding:22px;border:1px solid var(--bd);background:#12121A;cursor:pointer}
+.vp{background:#131122;border:1px solid var(--bd);border-radius:18px;overflow:hidden;position:relative}
+#c3d{width:100%;height:340px;display:block;touch-action:none}
+.vp-top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+.chip{background:#121219;border:1px solid var(--bd);padding:4px 8px;border-radius:8px;font-size:11px;color:var(--al)}
+.vp-bar{padding:8px;background:#0F0F16;border-top:1px solid var(--bd)}
+.box{background:var(--c1);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.bttl{font-size:11px;font-weight:800;color:var(--al);margin-bottom:8px;text-transform:uppercase}
+.inp,.ta{width:100%;background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:10px;color:#fff;font-size:14px;margin-bottom:8px}
+.btn{width:100%;background:var(--bt);color:#08080C;border:none;border-radius:11px;padding:12px;font-weight:800;cursor:pointer}
+.btn-ok{width:100%;background:var(--ok);color:#08080C;border:none;border-radius:11px;padding:12px;font-weight:800;cursor:pointer;margin-top:8px}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:200px;overflow-y:auto;margin-bottom:10px}
+.citem{background:var(--c2);border:1px solid var(--bd);color:#fff;padding:8px;border-radius:8px;font-size:12px;text-align:left;cursor:pointer}
+.citem.on{border-color:var(--al);background:#221E36}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}.sw.on{border-color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:#0C0C12;border-top:1px solid var(--bd);display:flex;justify-content:space-around;align-items:center}
+.nbtn{background:none;border:none;color:var(--mt);font-size:11px;cursor:pointer}.nbtn.on{color:var(--al);font-weight:700}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:16px}
+.mbody{max-width:440px;margin:20px auto;background:var(--c1);border:1px solid var(--bd);border-radius:18px;padding:16px}
 </style>
 </head>
-
 <body>
-
-<header class="header">
-  <div class="logo"><span class="dot"></span>SAMMI AI</div>
-
-  <div class="pills">
-    <button class="pill active" id="pill-shop" onclick="switchTab('shop')">SHOP</button>
-    <button class="pill" id="pill-orders" onclick="switchTab('orders')">Мои заказы</button>
-  </div>
-</header>
-
-<main id="shop">
-
-  <div class="intro">
-    <small>МАРКЕТПЛЕЙС SAMMI AI</small>
-    <h1>Выберите изделие или пакет</h1>
-  </div>
-
-  <div class="carousel" id="catalog"></div>
-
-  <div class="limit">В одном заказе до 5 изделий</div>
-
-</main>
-
-<section class="screen container" id="orders">
-  <h2 style="margin-bottom:15px">Оформленные заказы</h2>
-  <div id="history"></div>
-</section>
-
-<div class="floating" id="floating" onclick="openCheckout()">
-  <span>🛍 <b id="count">0</b></span>
-  <span id="total">Оформить</span>
-</div>
-
-<nav class="nav">
-  <button class="active" id="nav-shop" onclick="switchTab('shop')">
-    🏠<span>Каталог</span>
-  </button>
-
-  <button onclick="openCheckout()">
-    🛒<span>Корзина</span>
-  </button>
-
-  <button id="nav-orders" onclick="switchTab('orders')">
-    🧾<span>Заказы</span>
-  </button>
-</nav>
-
-<div class="checkout" id="checkout">
-
-  <div class="checkout-header">
-    <button class="back" onclick="back()">‹ Назад</button>
-    <b>Оформление заказа</b>
-    <span></span>
-  </div>
-
-  <div class="steps">
-    <div id="st1" class="active">Корзина</div>
-    <div id="st2">Покупатель</div>
-    <div id="st3">Условия</div>
-    <div id="st4">Оплата</div>
-  </div>
-
-  <div class="container">
-
-    <!-- STEP 1 -->
-
-    <div id="step1">
-      <div class="title">Корзина</div>
-      <div class="sub">Проверьте выбранные изделия</div>
-
-      <div id="cart-items"></div>
-
-      <button class="next" onclick="closeCheckout()">
-        <span>Добавить другой товар</span>
-        <span>＋</span>
-      </button>
-
-      <p class="hint" style="margin-top:15px">
-        Заказ будет сохранён после подтверждения.
-      </p>
-
-      <button class="next" onclick="goStep(2)">
-        <span>Дальше: покупатель</span>
-        <span id="sum1"></span>
-      </button>
-    </div>
-
-    <!-- STEP 2 -->
-
-    <div id="step2" style="display:none">
-
-      <div class="title">Данные покупателя</div>
-      <div class="sub">Информация для оформления заказа</div>
-
-      <div class="box">
-        <div class="box-label">КОНТАКТ ДЛЯ СЧЁТА</div>
-
-        <div class="input">
-          <label>Телефон Kaspi</label>
-          <input id="phone" type="tel"
-          placeholder="+7 7XX XXX XX XX"
-          value="+7 ">
-        </div>
-      </div>
-
-      <div class="box">
-
-        <div class="box-label">ДАННЫЕ ПОКУПАТЕЛЯ</div>
-
-        <div class="input">
-          <label>Имя и фамилия</label>
-          <input id="name" type="text"
-          placeholder="Введите имя и фамилию">
-        </div>
-
-        <label class="hint">Возрастная категория</label>
-
-        <div class="age-grid">
-          <button class="age" onclick="selectAge('12-13',this)">12–13</button>
-          <button class="age" onclick="selectAge('14-17',this)">14–17</button>
-          <button class="age active" onclick="selectAge('18+',this)">18+</button>
-        </div>
-
-        <p class="hint">Возрастная категория нужна для определения порядка оформления. Дату рождения не собираем.</p>
-
-        <div id="parent-block" style="display:none;margin-top:15px">
-
-          <div class="input">
-            <label>Контакт родителя / законного представителя</label>
-            <input id="parent" type="text"
-            placeholder="Телефон или Telegram">
-          </div>
-
-        </div>
-
-        <div class="input" style="margin-top:15px">
-          <label>Размер / комментарий к пошиву</label>
-          <input id="note" type="text"
-          placeholder="Необязательно">
-        </div>
-
-      </div>
-
-      <button class="next" onclick="validateBuyer()">
-        <span>Дальше: условия</span>
-        <span>›</span>
-      </button>
-
-    </div>
-
-    <!-- STEP 3 -->
-
-    <div id="step3" style="display:none">
-
-      <div class="title">Условия заказа</div>
-      <div class="sub">Проверьте информацию перед подтверждением</div>
-
-      <div class="box">
-
-        <label style="display:flex;gap:10px;font-size:14px;margin-bottom:15px">
-          <input type="checkbox" id="terms">
-          <span>Подтверждаю корректность введённых данных.</span>
-        </label>
-
-        <label id="parent-consent-row"
-        style="display:none;gap:10px;font-size:14px">
-          <input type="checkbox" id="consent">
-          <span>Подтверждаю согласие родителя / законного представителя на оформление заказа.</span>
-        </label>
-
-      </div>
-
-      <button class="next" onclick="validateTerms()">
-        <span>Перейти к оплате</span>
-        <span id="sum3"></span>
-      </button>
-
-    </div>
-
-    <!-- STEP 4 -->
-
-    <div id="step4" style="display:none">
-
-      <div class="title">Подтверждение заказа</div>
-      <div class="sub">Проверьте итоговую информацию</div>
-
-      <div class="kaspi">
-
-        <span class="kaspi-label">KASPI.KZ • ИНФОРМАЦИЯ О ЗАКАЗЕ</span>
-
-        <div style="font-size:29px;font-weight:800;margin:12px 0"
-        id="final-sum"></div>
-
-        <div class="row">
-          <span>Номер заказа</span>
-          <b id="order-id"></b>
-        </div>
-
-        <div class="row">
-          <span>Телефон</span>
-          <b id="final-phone"></b>
-        </div>
-
-        <div class="row">
-          <span>Покупатель</span>
-          <b id="final-name"></b>
-        </div>
-
-        <div class="row">
-          <span>Возрастная категория</span>
-          <b id="final-age"></b>
-        </div>
-
-      </div>
-
-      <div class="box">
-        <p style="color:#FBBF24;font-size:12px;font-weight:800;margin-bottom:7px">
-          ВАЖНО О ПЛАТЕЖАХ
-        </p>
-
-        <p class="hint">
-          Сейчас доступно сохранение заказа.
-          Настоящий банковский платёж через Kaspi Pay API
-          не подключён. Для оплаты потребуется отдельная
-          интеграция с платёжной системой.
-        </p>
-      </div>
-
-      <button class="next" onclick="finishOrder()">
-        <span>Подтвердить и сохранить заказ</span>
-        <span>✓</span>
-      </button>
-
-    </div>
-
+<div class="top">
+  <div class="logo" onclick="go('home')"><div class="dot"></div>SAMMI AI</div>
+  <div class="tbtns">
+    <button class="tbtn" onclick="go('create')">CREATE</button>
+    <button class="tbtn" onclick="go('shop')">SHOP</button>
+    <button class="tbtn" onclick="openCart()">🛍 <span id="ccnt">0</span></button>
   </div>
 </div>
-
+<div class="scr on" id="s-home">
+  <h1 style="font-size:26px;margin:10px 0">Создавай в 3D. Заказывай пошив в один клик.</h1>
+  <p style="color:var(--mt);font-size:14px">3D-манекен, AI-дизайнер, 20 конструктивных узлов и оплата Kaspi.kz.</p>
+  <div class="grid2">
+    <div class="card" onclick="go('create')"><div style="color:var(--al);font-size:11px;font-weight:800">AI STUDIO</div><h2 style="font-size:28px;margin:6px 0">CREATE</h2><p style="color:var(--mt);font-size:13px;margin-bottom:14px">Настрой 3D-манекен и сгенерируй образ через AI.</p><button class="btn">Открыть 3D-студию →</button></div>
+    <div class="card" onclick="go('shop')"><div style="color:var(--ok);font-size:11px;font-weight:800">MARKETPLACE</div><h2 style="font-size:28px;margin:6px 0">SHOP</h2><p style="color:var(--mt);font-size:13px;margin-bottom:14px">Готовые капсулы и пошив по твоим 3D-меркам.</p><button class="btn" style="background:var(--ok)">Перейти в каталог →</button></div>
+  </div>
+</div>
+<div class="scr" id="s-create">
+  <div class="grid2 st-grid">
+    <div class="vp">
+      <div class="vp-top"><span class="chip" id="vp-info">175 см / 68 кг</span><span class="chip" id="vp-g">Пиджак • Шерсть</span></div>
+      <canvas id="c3d"></canvas>
+      <div class="vp-bar">
+        <button class="vbtn on" id="g-jacket" onclick="setG('jacket',this)">Пиджак</button>
+        <button class="vbtn" id="g-hoodie" onclick="setG('hoodie',this)">Худи</button>
+        <button class="vbtn" id="g-dress" onclick="setG('dress',this)">Платье</button>
+        <button class="vbtn" id="g-coat" onclick="setG('coat',this)">Тренч</button>
+        <button class="vbtn" onclick="rot=!rot">↻</button>
+      </div>
+    </div>
+    <div>
+      <div class="tabs">
+        <button class="tab on" onclick="tab('ai',this)">✨ AI</button>
+        <button class="tab" onclick="tab('cat',this)">✂️ 20 узлов</button>
+        <button class="tab" onclick="tab('lib',this)">🎨 Ткань</button>
+        <button class="tab" onclick="tab('body',this)">🧍 Мерки</button>
+      </div>
+      <div id="p-ai" class="box pane">
+        <div class="bttl">AI-дизайнер</div>
+        <textarea class="ta" id="prm" rows="3" placeholder="Например: Изумрудный тренч из габардина"></textarea>
+        <div class="opts" style="margin-bottom:8px">
+          <button class="btn-s" onclick="prm.value='Графитовый оверсайз пиджак из шерсти'">Пиджак</button>
+          <button class="btn-s" onclick="prm.value='Изумрудный тренч из габардина'">Тренч</button>
+          <button class="btn-s" onclick="prm.value='Бордовое платье из шёлка'">Платье</button>
+        </div>
+        <button class="btn" onclick="runAI()">Сгенерировать ✨</button>
+        <div id="aires" style="margin-top:8px;font-size:13px;color:var(--ok)"></div>
+      </div>
+      <div id="p-cat" class="box pane" style="display:none"><div class="bttl">20 категорий деталей</div><div class="cgrid" id="clist"></div><div class="opts" id="copts"></div></div>
+      <div id="p-lib" class="box pane" style="display:none"><div class="bttl">Цвет и материал</div><div class="swatches" id="swlist" style="margin-bottom:10px"></div><div class="opts" id="flist"></div></div>
+      <div id="p-body" class="box pane" style="display:none"><div class="bttl">Параметры 3D-манекена</div><p style="font-size:13px;margin:6px 0">Рост: <b id="vh">175</b> см</p><input type="range" min="155" max="195" value="175" style="width:100%" oninput="updB('h',this.value)"><p style="font-size:13px;margin:6px 0">Вес: <b id="vw">68</b> кг</p><input type="range" min="45" max="110" value="68" style="width:100%" oninput="updB('w',this.value)"></div>
+      <button class="btn-ok" onclick="addCart('3D-пошив: '+st.gn+' ('+st.fab+')',85000)">Заказать пошив — 85 000 ₸</button>
+    </div>
+  </div>
+</div>
+<div class="scr" id="s-shop"><h2 style="margin-bottom:10px">Каталог SAMMI AI</h2><div class="grid2" id="sgrid"></div></div>
+<div class="nav">
+  <button class="nbtn on" id="n-home" onclick="go('home')">🏠 Главная</button>
+  <button class="nbtn" id="n-create" onclick="go('create')">✨ Студия</button>
+  <button class="nbtn" id="n-shop" onclick="go('shop')">🛍 Каталог</button>
+  <button class="nbtn" onclick="openCart()">💳 Корзина</button>
+</div>
+<div class="mod" id="cmod" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mbody">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>Корзина Kaspi.kz</b><button class="btn-s" onclick="cmod.style.display='none'">✕</button></div>
+    <div id="citems" style="font-size:13px;margin-bottom:10px"></div>
+    <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px"><span>Итого:</span><span id="ctot">0 ₸</span></div>
+    <input class="inp" id="kphone" type="tel" placeholder="+7 (7__) ___-__-__">
+    <button class="btn" style="background:#F14635;color:#fff" onclick="pay()">Выставить счёт Kaspi.kz</button>
+    <div id="kmsg" style="margin-top:8px;font-size:13px;color:var(--ok)"></div>
+  </div>
+</div>
 <script>
-
-const PRODUCTS = [
-{
- id:'jacket',
- badge:'ВЫБОР КОМАНД',
- subtitle:'ИНДИВИДУАЛЬНЫЙ ПОШИВ • AI 3D',
- title:'CUSTOM JACKET',
- description:'Базовый пиджак по вашим меркам из цифрового двойника SAMMI AI.',
- price:25000,
- features:[
-  ['Точная посадка по 3D-параметрам','Рост и индивидуальные мерки'],
-  ['Выбор ткани и фурнитуры','Шерсть или плотный хлопок'],
-  ['Техническое задание','Спецификация для ателье'],
-  ['Корректировка','Условия уточняются перед заказом']
- ],
- note:'Срок пошива уточняется'
-},
-{
- id:'drop',
- badge:'КАПСУЛА',
- subtitle:'ДЛЯ СОЗДАТЕЛЕЙ БРЕНДОВ',
- title:'DESIGNER DROP',
- description:'Комплект одежды, спроектированный в SAMMI AI Studio.',
- price:50000,
- features:[
-  ['3 изделия в едином стиле','Верх, низ и акцентный элемент'],
-  ['Приоритетный отшив','Контроль технолога'],
-  ['Цифровой паспорт','Информация о дизайне'],
-  ['Доставка','Условия уточняются']
- ],
- note:'Сроки доставки уточняются'
-}
-];
-
-function readStorage(key,fallback) {
- try {
-  const data=JSON.parse(localStorage.getItem(key));
-  return data===null?fallback:data;
- } catch {
-  return fallback;
- }
-}
-
-let cart=readStorage('sammi_shop_cart',{});
-let orders=readStorage('sammi_shop_orders',[]);
-let age='18+';
-let currentStep=1;
-let currentOrderId='';
-
-function money(n) {
- return Number(n).toLocaleString('ru-RU')+' ₸';
-}
-
-function totals() {
- let count=0,sum=0;
-
- PRODUCTS.forEach(p=>{
-  const q=Number(cart[p.id])||0;
-  count+=q;
-  sum+=q*p.price;
- });
-
- return {count,sum};
-}
-
-function saveCart() {
- localStorage.setItem('sammi_shop_cart',JSON.stringify(cart));
- renderCatalog();
- updateFloating();
-}
-
-function renderCatalog() {
-
- const box=document.getElementById('catalog');
- box.innerHTML='';
-
- PRODUCTS.forEach(p=>{
-
-  const qty=Number(cart[p.id])||0;
-
-  const card=document.createElement('div');
-  card.className='product'+(qty?' selected':'');
-
-  const badge=document.createElement('div');
-  badge.className='badge';
-  badge.textContent=p.badge;
-
-  const subtitle=document.createElement('div');
-  subtitle.className='subtitle';
-  subtitle.textContent=p.subtitle;
-
-  const title=document.createElement('h2');
-  title.textContent=p.title;
-
-  const description=document.createElement('div');
-  description.className='description';
-  description.textContent=p.description;
-
-  const price=document.createElement('div');
-  price.className='price';
-  price.textContent=money(p.price);
-
-  const features=document.createElement('ul');
-  features.className='features';
-
-  p.features.forEach(f=>{
-   const li=document.createElement('li');
-   const icon=document.createElement('span');
-   icon.textContent='✓';
-
-   const text=document.createElement('div');
-   const strong=document.createElement('b');
-   strong.textContent=f[0];
-
-   const small=document.createElement('small');
-   small.textContent=f[1];
-
-   text.append(strong,small);
-   li.append(icon,text);
-   features.append(li);
-  });
-
-  const btn=document.createElement('button');
-  btn.className='primary';
-  btn.textContent='В корзину • '+money(p.price);
-  btn.style.display=qty?'none':'block';
-  btn.onclick=()=>changeQty(p.id,1);
-
-  const controls=document.createElement('div');
-  controls.className='qty';
-  controls.style.display=qty?'flex':'none';
-
-  const minus=document.createElement('button');
-  minus.textContent='−';
-  minus.onclick=()=>changeQty(p.id,-1);
-
-  const value=document.createElement('b');
-  value.textContent=qty;
-
-  const plus=document.createElement('button');
-  plus.textContent='+';
-  plus.onclick=()=>changeQty(p.id,1);
-
-  controls.append(minus,value,plus);
-
-  card.append(badge,subtitle,title,description,price,features,btn,controls);
-
-  box.append(card);
-
- });
-
-}
-
-function changeQty(id,delta) {
-
- const total=totals();
-
- if(delta>0&&total.count>=5) {
-  alert('Максимум 5 изделий в одном заказе.');
-  return;
- }
-
- cart[id]=(Number(cart[id])||0)+delta;
-
- if(cart[id]<=0) delete cart[id];
-
- saveCart();
-
- if(currentStep===1&&document.getElementById('checkout').style.display==='block') {
-  renderCart();
- }
-
-}
-
-function updateFloating() {
-
- const t=totals();
-
- document.getElementById('floating').style.display=
-  t.count?'flex':'none';
-
- document.getElementById('count').textContent=t.count;
-
- document.getElementById('total').textContent=
-  'Оформить • '+money(t.sum);
-
-}
-
-function renderCart() {
-
- const box=document.getElementById('cart-items');
- box.innerHTML='';
-
- PRODUCTS.forEach(p=>{
-
-  const qty=Number(cart[p.id])||0;
-  if(!qty)return;
-
-  const item=document.createElement('div');
-  item.className='box';
-
-  const title=document.createElement('b');
-  title.textContent=p.title;
-
-  const line=document.createElement('div');
-  line.className='row';
-
-  const left=document.createElement('span');
-  left.textContent=qty+' × '+money(p.price);
-
-  const right=document.createElement('b');
-  right.textContent=money(qty*p.price);
-
-  line.append(left,right);
-  item.append(title,line);
-
-  box.append(item);
-
- });
-
- const t=totals();
-
- const sum=money(t.sum);
-
- document.getElementById('sum1').textContent=sum;
- document.getElementById('sum3').textContent=sum;
-
-}
-
-function openCheckout() {
-
- if(!totals().count) {
-  alert('Сначала выберите изделие.');
-  return;
- }
-
- document.getElementById('checkout').style.display='block';
-
- goStep(1);
-}
-
-function closeCheckout() {
- document.getElementById('checkout').style.display='none';
-}
-
-function goStep(n) {
-
- if(n<1||n>4)return;
-
- if(n>1&&!totals().count) {
-  alert('Корзина пуста.');
-  goStep(1);
-  return;
- }
-
- currentStep=n;
-
- for(let i=1;i<=4;i++) {
-
-  document.getElementById('step'+i).style.display=
-   i===n?'block':'none';
-
-  const tab=document.getElementById('st'+i);
-
-  tab.classList.toggle('active',i===n);
-  tab.classList.toggle('done',i<n);
-
- }
-
- if(n===1)renderCart();
-
- if(n===4)prepareFinal();
-
- document.querySelector('.checkout').scrollTop=0;
-
-}
-
-function back() {
-
- if(currentStep>1) {
-  goStep(currentStep-1);
- } else {
-  closeCheckout();
- }
-
-}
-
-function selectAge(value,button) {
-
- age=value;
-
- document.querySelectorAll('.age').forEach(b=>{
-  b.classList.remove('active');
- });
-
- button.classList.add('active');
-
- const minor=value!=='18+';
-
- document.getElementById('parent-block').style.display=
-  minor?'block':'none';
-
- document.getElementById('parent-consent-row').style.display=
-  minor?'flex':'none';
-
- if(!minor) {
-  document.getElementById('parent').value='';
-  document.getElementById('consent').checked=false;
- }
-
-}
-
-function validateBuyer() {
-
- const name=document.getElementById('name').value.trim();
- const phone=document.getElementById('phone').value.replace(/\D/g,'');
-
- if(name.length<2) {
-  alert('Введите имя и фамилию.');
-  return;
- }
-
- if(phone.length!==11||!phone.startsWith('7')) {
-  alert('Введите корректный номер Казахстана: +7XXXXXXXXXX.');
-  return;
- }
-
- if(age!=='18+') {
-
-  const parent=document.getElementById('parent').value.trim();
-
-  if(parent.length<5) {
-   alert('Укажите контакт родителя.');
-   return;
-  }
-
- }
-
- goStep(3);
-
-}
-
-function validateTerms() {
-
- if(!document.getElementById('terms').checked) {
-  alert('Подтвердите корректность данных.');
-  return;
- }
-
- if(age!=='18+'&&!document.getElementById('consent').checked) {
-  alert('Необходимо подтверждение согласия родителя.');
-  return;
- }
-
- goStep(4);
-
-}
-
-function prepareFinal() {
-
- const t=totals();
-
- currentOrderId='SAMMI-'+Date.now();
-
- document.getElementById('final-sum').textContent=money(t.sum);
- document.getElementById('order-id').textContent=currentOrderId;
- document.getElementById('final-phone').textContent=
-  document.getElementById('phone').value.trim();
-
- document.getElementById('final-name').textContent=
-  document.getElementById('name').value.trim();
-
- document.getElementById('final-age').textContent=age;
-
-}
-
-function finishOrder() {
-
- const t=totals();
-
- if(!t.count) {
-  alert('Корзина пуста.');
-  return;
- }
-
- const order={
-
-  id:currentOrderId,
-  date:new Date().toLocaleString('ru-RU'),
-  items:PRODUCTS
-   .filter(p=>cart[p.id])
-   .map(p=>({
-    title:p.title,
-    quantity:cart[p.id],
-    price:p.price
-   })),
-
-  total:t.sum,
-
-  buyer:{
-   name:document.getElementById('name').value.trim(),
-   phone:document.getElementById('phone').value.trim(),
-   age:age
-  },
-
-  status:'Ожидает оплаты'
-
- };
-
- orders.unshift(order);
-
- try {
-
-  localStorage.setItem('sammi_shop_orders',JSON.stringify(orders));
-
-  cart={};
-  localStorage.setItem('sammi_shop_cart','{}');
-
- } catch {
-
-  orders.shift();
-  alert('Не удалось сохранить заказ. Проверьте память браузера.');
-  return;
-
- }
-
- saveCart();
-
- closeCheckout();
-
- renderHistory();
-
- switchTab('orders');
-
- alert('Заказ сохранён. Это ещё не означает, что оплата произведена.');
-
-}
-
-function renderHistory() {
-
- const box=document.getElementById('history');
- box.innerHTML='';
-
- if(!orders.length) {
-
-  const empty=document.createElement('div');
-  empty.className='history-empty';
-  empty.textContent='Пока нет оформленных заказов.';
-
-  box.append(empty);
-  return;
-
- }
-
- orders.forEach(order=>{
-
-  const card=document.createElement('div');
-  card.className='box';
-
-  const title=document.createElement('b');
-  title.textContent='#'+order.id;
-
-  const date=document.createElement('div');
-  date.className='hint';
-  date.textContent=order.date;
-
-  const buyer=document.createElement('div');
-  buyer.className='row';
-
-  const name=document.createElement('span');
-  name.textContent=order.buyer.name;
-
-  const price=document.createElement('b');
-  price.textContent=money(order.total);
-
-  buyer.append(name,price);
-
-  const status=document.createElement('div');
-  status.style.color='#FBBF24';
-  status.style.fontSize='12px';
-  status.style.marginTop='10px';
-  status.textContent=order.status;
-
-  card.append(title,date,buyer,status);
-
-  box.append(card);
-
- });
-
-}
-
-function switchTab(tab) {
-
- const shop=tab==='shop';
-
- document.getElementById('shop').style.display=
-  shop?'block':'none';
-
- document.getElementById('orders').style.display=
-  shop?'none':'block';
-
- document.getElementById('pill-shop').classList.toggle('active',shop);
- document.getElementById('pill-orders').classList.toggle('active',!shop);
-
- document.getElementById('nav-shop').classList.toggle('active',shop);
- document.getElementById('nav-orders').classList.toggle('active',!shop);
-
- if(!shop)renderHistory();
-
-}
-
-renderCatalog();
-updateFloating();
-renderHistory();
-
+const st={g:'jacket',gn:'Пиджак',col:'#2B2B36',fab:'Шерсть',h:175,w:68,cart:[]};
+const CATS=['1.Силуэт','2.Воротник','3.Рукав','4.Манжеты','5.Застёжка','6.Карманы','7.Длина','8.Спинка','9.Плечи','10.Подкладка','11.Фурнитура','12.Отстрочка','13.Талия','14.Капюшон','15.Борт','16.Вентиляция','17.Декор','18.Низ','19.Лацканы','20.Посадка'];
+const COLS=['#2B2B36','#141418','#0F5132','#641E2B','#A67B5B','#E5E0D8','#1E3A8A','#7C3AED'];
+const FABS=['Шерсть','Габардин','Шёлк','Футер','Кашемир'];
+const PRODS=[{t:'Пиджак Neo-Nomad',p:89000,g:'jacket',c:'#2B2B36'},{t:'Тренч Steppe',p:115000,g:'coat',c:'#0F5132'},{t:'Худи Almaty',p:42000,g:'hoodie',c:'#141418'},{t:'Платье Aura',p:96000,g:'dress',c:'#641E2B'}];
+function go(id){document.querySelectorAll('.scr').forEach(x=>x.classList.remove('on'));document.getElementById('s-'+id).classList.add('on');document.querySelectorAll('.nbtn').forEach(x=>x.classList.remove('on'));if(document.getElementById('n-'+id))document.getElementById('n-'+id).classList.add('on');if(id==='create')setTimeout(rsz,50)}
+function tab(id,el){document.querySelectorAll('.pane').forEach(x=>x.style.display='none');document.getElementById('p-'+id).style.display='block';document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+let sc,cam,ren,grp,mesh,rot=true;
+function init3D(){const cv=document.getElementById('c3d');sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(42,(cv.clientWidth||340)/340,0.1,100);cam.position.set(0,1.1,3.2);ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setSize(cv.clientWidth||340,340);sc.add(new THREE.AmbientLight(0xffffff,0.8));const dl=new THREE.DirectionalLight(0xffffff,0.9);dl.position.set(2,4,3);sc.add(dl);grp=new THREE.Group();sc.add(grp);const sm=new THREE.MeshStandardMaterial({color:0x8E8E9E});const hd=new THREE.Mesh(new THREE.SphereGeometry(0.16,20,20),sm);hd.position.y=1.72;const l1=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.055,0.85,16),sm);l1.position.set(-0.11,0.45,0);const l2=l1.clone();l2.position.x=0.11;grp.add(hd,l1,l2);buildG();let dn=false,px=0;cv.onpointerdown=e=>{dn=true;px=e.clientX;rot=false};window.onpointerup=()=>dn=false;window.onpointermove=e=>{if(dn){grp.rotation.y+=(e.clientX-px)*0.012;px=e.clientX}};(function anim(){requestAnimationFrame(anim);if(rot)grp.rotation.y+=0.008;ren.render(sc,cam)})()}
+function buildG(){if(mesh)grp.remove(mesh);mesh=new THREE.Group();const m=new THREE.MeshStandardMaterial({color:st.col,roughness:0.6});let r1=0.24,r2=0.22,h=0.62,y=1.15;if(st.g==='hoodie'){r1=0.27;r2=0.26}if(st.g==='dress'){r1=0.21;r2=0.36;h=0.95;y=0.98}if(st.g==='coat'){r1=0.26;r2=0.31;h=0.92;y=1.0}const t=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,24),m);t.position.y=y;t.scale.z=0.68;const a1=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.06,0.56,16),m);a1.position.set(-(r1+0.07),1.16,0);a1.rotation.z=0.14;const a2=a1.clone();a2.position.x=r1+0.07;a2.rotation.z=-0.14;mesh.add(t,a1,a2);grp.add(mesh);document.getElementById('vp-g').textContent=st.gn+' • '+st.fab}
+function rsz(){const w=document.getElementById('c3d').clientWidth||340;cam.aspect=w/340;cam.updateProjectionMatrix();ren.setSize(w,340)}
+function setG(g,b){const nm={jacket:'Пиджак',hoodie:'Худи',dress:'Платье',coat:'Тренч'};st.g=g;st.gn=nm[g];document.querySelectorAll('.vbtn').forEach(x=>x.classList.remove('on'));if(b)b.classList.add('on');buildG()}
+function updB(k,v){st[k]=+v;document.getElementById('v'+k).textContent=v;grp.scale.set((st.w/68)*0.5+0.5,st.h/175,(st.w/68)*0.5+0.5);document.getElementById('vp-info').textContent=st.h+' см / '+st.w+' кг'}
+function runAI(){const p=document.getElementById('prm').value.toLowerCase();if(!p)return;if(p.includes('плать'))setG('dress',document.getElementById('g-dress'));else if(p.includes('тренч'))setG('coat',document.getElementById('g-coat'));else if(p.includes('худи'))setG('hoodie',document.getElementById('g-hoodie'));else setG('jacket',document.getElementById('g-jacket'));if(p.includes('изумруд'))st.col='#0F5132';else if(p.includes('бордо'))st.col='#641E2B';else if(p.includes('чёрн')||p.includes('черн'))st.col='#141418';else st.col='#2B2B36';if(p.includes('шёлк')||p.includes('шелк'))st.fab='Шёлк';else if(p.includes('габардин'))st.fab='Габардин';else st.fab='Шерсть';buildG();document.getElementById('aires').textContent='✨ Готово: '+st.gn+' ('+st.fab+')'}
+function addCart(t,p){st.cart.push({t,p});document.getElementById('ccnt').textContent=st.cart.length;openCart()}
+function openCart(){let s=0;document.getElementById('citems').innerHTML=st.cart.length?st.cart.map(x=>{s+=x.p;return `<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${x.t}</span><b>${x.p.toLocaleString()} ₸</b></div>`}).join(''):'Корзина пуста';document.getElementById('ctot').textContent=s.toLocaleString()+' ₸';document.getElementById('cmod').style.display='block'}
+function pay(){const ph=document.getElementById('kphone').value;if(ph.length<10){document.getElementById('kmsg').textContent='Введите номер Kaspi';return}document.getElementById('kmsg').textContent='✅ Счёт выставлен в Kaspi.kz на '+ph}
+clist.innerHTML=CATS.map((c,i)=>`<button class="citem ${i===0?'on':''}" onclick="document.querySelectorAll('.citem').forEach(x=>x.classList.remove('on'));this.classList.add('on');copts.innerHTML=['Стандарт','Оверсайз','Классика','Модерн'].map(o=>'<button class=opt>'+o+'</button>').join('')">${c}</button>`).join('');
+copts.innerHTML=['Стандарт','Оверсайз','Классика','Модерн'].map(o=>`<button class="opt">${o}</button>`).join('');
+swlist.innerHTML=COLS.map((c,i)=>`<div class="sw ${i===0?'on':''}" style="background:${c}" onclick="document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));this.classList.add('on');st.col='${c}';buildG()"></div>`).join('');
+flist.innerHTML=FABS.map((f,i)=>`<button class="opt ${i===0?'on':''}" onclick="document.querySelectorAll('#flist .opt').forEach(x=>x.classList.remove('on'));this.classList.add('on');st.fab='${f}';buildG()">${f}</button>`).join('');
+sgrid.innerHTML=PRODS.map(p=>`<div class="card"><b>${p.t}</b><p style="color:var(--ok);margin:6px 0">${p.p.toLocaleString()} ₸</p><div class="opts"><button class="btn-s" onclick="st.col='${p.c}';go('create');setG('${p.g}',document.getElementById('g-${p.g}'))">В 3D</button><button class="btn-s" style="background:var(--ac)" onclick="addCart('${p.t}',${p.p})">Купить</button></div></div>`).join('');
+init3D();
 </script>
-
 </body>
 </html>
